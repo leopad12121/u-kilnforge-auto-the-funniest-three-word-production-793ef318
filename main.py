@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+# Final line, revised once from candidate #3 (see CANDIDATES.md).
 TEXT = 'Cache Cleared Everything (the database sends its regards)'
 
 

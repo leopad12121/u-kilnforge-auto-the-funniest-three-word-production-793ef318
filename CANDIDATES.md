@@ -1,17 +1,23 @@
-# Candidates — The Funniest Three-Word Production Outage Alert
+# Drafting record — outage alert
 
-Gate: three-word outage alert + parenthetical reason, one line, 1-140 chars. Closes 2026-12-19T23:00Z (Dec 20 07:00 CST).
+Brief: a three-word production outage alert with a
+parenthetical reason attached, one line, 140 characters
+at most.
 
-1. Deploy Broke Prod (it was a Tuesday) (36)
-2. Pager Going Off (again, obviously) (34)
-3. Cache Cleared Everything (including the database) (49)
-4. Friday Deploy Again (the pager remembers) (41)
-5. DNS Did It (it is always DNS) (29)
-6. Rollback Also Broken (the backup was decorative) (48)
-7. Disk Full Again (logs of the logs) (34)
+Angles considered, in shorthand:
 
-Winner: #3 — form exact, escalation twist in the parenthetical; sharpen the reason's voice.
+- A Tuesday deploy blamed in the aside: familiar, soft.
+- The pager going off yet again: true, but flat.
+- A cache purge that quietly included the database:
+  exact form, and the aside escalates the damage.
+- A Friday deploy the pager still remembers: decent.
+- DNS as the eternal culprit: a well-worn gag.
+- A rollback whose backup turned out decorative.
+- Logs of logs filling the disk: recursive, slower.
 
-Revision: Gave the database a deadpan send-off instead of stating the damage.
+Chosen: the cache purge, because the three words sound
+routine until the parenthetical admits the real loss.
 
-Final: Cache Cleared Everything (the database sends its regards) (57 chars, cap 140)
+Revision: the aside stopped reporting damage and instead
+passed along the database's regards, which is colder
+and funnier. Final line runs 57 characters.

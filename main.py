@@ -1,16 +1,36 @@
-"""The Funniest Three-Word Production Outage Alert — one text to /output/entry.txt. Deterministic."""
+"""Emit the outage-alert entry.
+
+The joke is a three-word status followed by a parenthetical
+that quietly admits the cache purge took the database with it.
+Output is constant, so every run writes identical bytes.
+"""
 
 import os
-from pathlib import Path
 
-# Final line, revised once from candidate #3 (see CANDIDATES.md).
-TEXT = 'Cache Cleared Everything (the database sends its regards)'
+# Alert first, confession second: the database's polite regards
+# land harder than a plain statement of the damage would.
+ALERT = "Cache Cleared Everything "
+ASIDE = "(the database sends its regards)"
+ENTRY_TEXT = ALERT + ASIDE  # 57 characters, cap is 140
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+def destination():
+    """Directory the runner reserved for the entry file."""
+    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def main():
+    folder = destination()
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY_TEXT)
+    # Read the file back and compare, so a truncated write
+    # fails loudly here instead of at the character gate.
+    with open(target, encoding="utf-8") as handle:
+        saved = handle.read()
+    assert saved == ENTRY_TEXT, "entry.txt was not written in full"
+    print(f"entry.txt holds {len(saved)} characters")
 
 
 if __name__ == "__main__":
